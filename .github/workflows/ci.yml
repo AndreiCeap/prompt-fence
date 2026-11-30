@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      # Unit tests run the real 1Claw guard (offline) and mock every 1Claw API call.
+      - run: npm test
+      # Dogfood: the 1Claw guard scans this repo's own files.
+      - run: node src/cli.ts scan src/*.ts test/*.ts .github/workflows/*.yml

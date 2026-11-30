@@ -1,0 +1,38 @@
+{
+  "name": "prompt-fence",
+  "version": "1.0.0",
+  "description": "Git pre-commit guard built on 1Claw: blocks prompt injection, PII and leaked keys, and moves leaked keys into a 1Claw vault.",
+  "scripts": {
+    "prompt-fence": "node --env-file-if-exists=.env src/cli.ts",
+    "test": "node --test test/unit.test.ts",
+    "smoke": "node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndreiCeap/prompt-fence.git"
+  },
+  "keywords": [
+    "1claw",
+    "mcp",
+    "pre-commit",
+    "secrets",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/AndreiCeap/prompt-fence/issues"
+  },
+  "homepage": "https://github.com/AndreiCeap/prompt-fence#readme",
+  "dependencies": {
+    "@1claw/mcp-guard": "^0.63.12",
+    "@1claw/sdk": "^0.63.7",
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "type": "module",
+  "bin": {
+    "prompt-fence": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
