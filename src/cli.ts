@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { chmodSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fileLines, git, stagedLines } from "./diff.ts";
@@ -10,6 +10,8 @@ import { agentId, connect, fence, notify, resolveRefs, resolveVault } from "./on
 import { report, setup } from "./admin.ts";
 
 const HOME = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The linked binary works from any repo: it reads prompt-fence's own .env (variables already set win).
+if (existsSync(join(HOME, ".env"))) process.loadEnvFile(join(HOME, ".env"));
 const USAGE = `prompt-fence: stop prompt injection, PII and leaked keys before they are committed.
 
   prompt-fence scan [files...] [--vault] [--notify] [--strict]
