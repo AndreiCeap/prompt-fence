@@ -53,14 +53,26 @@ Built for the [1Claw Creator Contest](https://contest.1claw.co).
 
 ## Demo
 
+![prompt-fence demo: the hook moves a Stripe key into 1Claw, blocks an injected prompt, and the app later gets the key just in time](docs/demo.gif)
+
+A real run (`vhs demo.tape`):
+
 ```
-$ git commit -m "add stripe config"
-FENCED config.ts:3  stripe_key -> 1claw://fenced/shop/config.ts-L3-stripe_key (v1, shared to your 1Claw inbox)
-BLOCK prompts/system.md:12  high     prompt_injection/instruction_override  "Ignore all previous"
-prompt-fence: 41 line(s), 2 finding(s), 1 fenced into 1Claw, 1 blocking.
+$ git add . && git commit -qm 'add prompt and config'
+FENCED config.ts:1  stripe_key -> 1claw://fenced/shop/config_ts-L1-stripe_key (v2, shared to your 1Claw inbox)
+BLOCK prompts/system.md:1  high     prompt_injection/instruction_override  "Ignore all previous"
+BLOCK prompts/system.md:1  high     prompt_injection/system_extraction  "reveal the system prompt"
+prompt-fence: 2 line(s), 3 finding(s), 1 fenced into 1Claw, 2 blocking.
+
+$ git show HEAD:config.ts                    # after fixing the prompt and committing again
+export const stripe = "1claw://fenced/shop/config_ts-L1-stripe_key";
+
+$ STRIPE_KEY=1claw://fenced/shop/config_ts-L1-stripe_key prompt-fence run -- node -e '...'
+prompt-fence: 1 secret(s) injected from 1Claw (values hidden)
+app got a key of 32 chars
 ```
 
-The key is now in the vault and the line in `config.ts` reads `1claw://fenced/shop/config.ts-L3-stripe_key`. The injected prompt has to be fixed before the commit is allowed.
+The key went to the vault on the first attempt even though the commit was refused for the injected prompt. The second commit has nothing left to block.
 
 ## Setup
 
@@ -95,7 +107,7 @@ You need Node.js 22.18+ and a 1Claw account. The scan itself works with no accou
 | `prompt-fence setup` | human key | Create the vault, the scoped agent, the policy and the honeytoken |
 | `prompt-fence report` | human key | Audit events for `fenced/**`, the hash-chain check, and risk events |
 
-Using a fenced key: put the reference in your app's environment (`STRIPE_KEY=1claw://fenced/shop/config.ts-L3-stripe_key`) and start the app with `prompt-fence run -- npm start`.
+Using a fenced key: put the reference in your app's environment (`STRIPE_KEY=1claw://fenced/shop/config_ts-L3-stripe_key`) and start the app with `prompt-fence run -- npm start`.
 
 By default the scan skips the guard's `command_injection` and `encoding_obfuscation` rules: they target shell input and flag every template string in source code. `--strict` turns them back on.
 
@@ -109,7 +121,7 @@ By default the scan skips the guard's `command_injection` and `encoding_obfuscat
 ## Tests
 
 ```bash
-npm test                          # 10 tests: the real 1Claw guard plus a mocked 1Claw API (no API calls)
+npm test                          # 11 tests: the real 1Claw guard plus a mocked 1Claw API (no API calls)
 ONECLAW_SMOKE=1 npm run smoke     # one live check: store, share, read back, and a 403 outside fenced/**
 ```
 

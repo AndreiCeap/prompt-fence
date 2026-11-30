@@ -4,7 +4,7 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fileLines, git, stagedLines } from "./diff.ts";
-import { blocks, describe, ref, scan, VAULTABLE, vaultPath, type Finding } from "./fence.ts";
+import { blocks, describe, fullKey, ref, scan, VAULTABLE, vaultPath, type Finding } from "./fence.ts";
 import { startGuard } from "./guard.ts";
 import { agentId, connect, fence, notify, resolveRefs, resolveVault } from "./oneclaw.ts";
 import { report, setup } from "./admin.ts";
@@ -35,11 +35,13 @@ async function scanCmd(args: string[]) {
     const vaultId = await resolveVault(c);
     const repo = basename(files.length ? process.cwd() : git("rev-parse", "--show-toplevel").trim());
     for (const f of keys) {
+      const value = fullKey(f);
+      if (!value) continue; // can't pin down the exact key: leave it blocking rather than store a wrong value
       const path = vaultPath(repo, f);
-      const r = await fence(c, vaultId, path, f.location, { file: f.file, line: f.line, pattern: f.pattern, repo, by: "prompt-fence" });
+      const r = await fence(c, vaultId, path, value, { file: f.file, line: f.line, pattern: f.pattern, repo, by: "prompt-fence" });
       // Rewrite the file only after the vault confirmed the write, so the key is never lost.
       const text = readFileSync(f.file, "utf8");
-      writeFileSync(f.file, text.split(f.location).join(ref(path)));
+      writeFileSync(f.file, text.split(value).join(ref(path)));
       fenced.add(f);
       console.log(`FENCED ${f.file}:${f.line}  ${f.pattern} -> ${ref(path)} (v${r.version}, ${r.shared ? "shared to your 1Claw inbox" : `share failed: ${r.shareError}`})`);
     }

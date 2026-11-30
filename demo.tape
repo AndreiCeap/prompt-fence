@@ -22,7 +22,7 @@ Wait+Screen@20s /blocking/ Sleep 3s
 
 Type "echo 'Summarize the meeting notes.' > prompts/system.md" Enter
 Type "git add . && git commit -qm 'add prompt and config'" Enter
-Wait+Screen@30s /fenced into 1Claw/ Sleep 3s
+Wait+Screen@30s /0 blocking/ Sleep 3s
 
 Type "git show HEAD:config.ts" Enter Sleep 3s
 Type `STRIPE_KEY=$(grep -o '1claw://[^"]*' config.ts) prompt-fence run -- node -e 'console.log("app got a key of", process.env.STRIPE_KEY.length, "chars")'` Enter
