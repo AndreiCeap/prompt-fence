@@ -1,12 +1,14 @@
-# Renders docs/demo.gif with https://github.com/charmbracelet/vhs: `vhs demo.tape`
+# Records docs/demo.mp4 + docs/demo.gif from one live run: vhs docs/demo.tape
+Output docs/demo.mp4
+Output docs/demo.gif
+Set Width 1280
+Set Height 720
+Set FontSize 18
+Set Padding 20
+Set TypingSpeed 25ms
 # Needs prompt-fence/.env with a working agent key (run `npm run prompt-fence setup` first) and `npm link`.
 # The Stripe-shaped key is random and generated at record time, so no key-like string is committed.
-Output docs/demo.gif
 Set Shell bash
-Set FontSize 16
-Set Width 1200
-Set Height 640
-Set TypingSpeed 35ms
 
 Hide
 Type "rm -rf /tmp/pf-demo && mkdir -p /tmp/pf-demo/shop/prompts && cd /tmp/pf-demo/shop && git init -q && git config user.name demo && git config user.email demo@example.invalid" Enter

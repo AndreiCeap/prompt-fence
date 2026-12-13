@@ -2,6 +2,8 @@
 
 **A git pre-commit fence built on [1Claw](https://1claw.co).** Every staged line goes through 1Claw's guard before it can be committed:
 
+![prompt-fence demo: the hook moves a Stripe key into 1Claw, blocks an injected prompt, and the app later gets the key just in time](docs/demo.gif)
+
 - **Prompt injection** in prompts, docs or agent configs is **blocked**.
 - **PII** (emails, card numbers, SSNs) is flagged and blocked.
 - **Leaked API keys** are not just blocked: with `--vault` they are **moved into a 1Claw vault**. The line in your code is rewritten to a `1claw://` reference, and the commit goes through with no secret in it.
@@ -53,9 +55,7 @@ Built for the [1Claw Creator Contest](https://contest.1claw.co).
 
 ## Demo
 
-![prompt-fence demo: the hook moves a Stripe key into 1Claw, blocks an injected prompt, and the app later gets the key just in time](docs/demo.gif)
-
-A real run (`vhs demo.tape`):
+A real run (`vhs docs/demo.tape`):
 
 ```
 $ git add . && git commit -qm 'add prompt and config'
