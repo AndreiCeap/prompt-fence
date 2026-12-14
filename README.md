@@ -1,6 +1,6 @@
 # prompt-fence
 
-_A bouncer for `git commit`: no leaked keys, no sneaky prompts, no exceptions._
+> **Threat:** an injected prompt or a live key gets committed. **Result:** the commit is blocked, or the key is fenced into 1Claw and the repo keeps a `1claw://` ref.
 
 **A git pre-commit fence built on [1Claw](https://1claw.co).** Every staged line goes through 1Claw's guard before it can be committed:
 
