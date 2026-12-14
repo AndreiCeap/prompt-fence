@@ -1,5 +1,7 @@
 # prompt-fence
 
+_A bouncer for `git commit`: no leaked keys, no sneaky prompts, no exceptions._
+
 **A git pre-commit fence built on [1Claw](https://1claw.co).** Every staged line goes through 1Claw's guard before it can be committed:
 
 ![prompt-fence demo: the hook moves a Stripe key into 1Claw, blocks an injected prompt, and the app later gets the key just in time](docs/demo.gif)
